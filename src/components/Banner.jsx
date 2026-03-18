@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, memo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import resume from "../assets/resume.pdf";
 import { ArrowRightCircle } from "react-bootstrap-icons";
+import { motion } from "framer-motion";
 
 export const Banner = memo(() => {
   const [loopNum, setLoopNum] = useState(0);
@@ -50,9 +51,25 @@ export const Banner = memo(() => {
       <Container>
         <Row className="align-items-center">
           <Col xs={12} md={6} xl={7}>
-            <div className="banner-content">
-              <span className="tagline">Welcome to my Portfolio</span>
-              <h1>
+            <motion.div 
+              className="banner-content"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              <motion.span 
+                className="tagline"
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                Welcome to my Portfolio
+              </motion.span>
+              <motion.h1
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
                 {`Hi! I'm K. Hariprasaadh`}{" "}
                 <span
                   className="txt-rotate"
@@ -62,22 +79,39 @@ export const Banner = memo(() => {
                   <br />
                   <span className="wrap">{text}</span>
                 </span>
-              </h1>
-              <p>
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+              >
                 I am a highly motivated and adaptable individual with a deep passion
                 for AI, machine learning, and computer vision. Always eager to learn,
                 innovate, and solve complex problems, I thrive in challenging
                 environments that push me to grow. With a strong analytical mindset
                 and a commitment to excellence, I continuously seek opportunities to
                 make a meaningful impact through technology and innovation.
-              </p>
-              <button onClick={handleResumeClick} aria-label="View Resume">
+              </motion.p>
+              <motion.button 
+                onClick={handleResumeClick} 
+                aria-label="View Resume"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.8 }}
+              >
                 Check my Resume <ArrowRightCircle />
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
           </Col>
           <Col xs={12} md={6} xl={5}>
-            <div className="banner-img-container">
+            <motion.div 
+              className="banner-img-container"
+              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 1, delay: 0.5, type: "spring", stiffness: 100 }}
+            >
               <img
                 src="/hari.jpg"
                 alt="Hariprasaadh K - ML Engineer and GenAI Enthusiast"
@@ -85,7 +119,7 @@ export const Banner = memo(() => {
                 loading="eager"
                 decoding="async"
               />
-            </div>
+            </motion.div>
           </Col>
         </Row>
       </Container>
