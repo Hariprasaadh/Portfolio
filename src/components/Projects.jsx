@@ -5,6 +5,7 @@ import { ProjectCard } from "./ProjectCard";
 import cropcore from "../assets/img/Banner.jpg";
 import deepretrieve from "../assets/img/deepretrieve.jpg";
 import glucozap from "../assets/img/glucozap.png";
+import conversi from "../assets/img/conversi.png";
 import career from "../assets/img/careertrack.png";
 import colorSharp2 from "../assets/img/color-sharp2.png";
 import 'animate.css';
@@ -21,12 +22,12 @@ const PROJECTS_DATA = [
     tags: ["Agentic RAG", "Multimodal AI", "CLIP", "MCP", "Qdrant"]
   },
   {
-    title: "CareerTrack",
-    description: "An all-in-one platform empowering students in their career journey.",
-    imgUrl: career,
-    githubLink: "https://github.com/Hariprasaadh/careertrack-new",
-    demoLink: "https://careertrack-one.vercel.app/",
-    tags: ["Next.js", "FastAPI", "Langchain", "LLMs"]
+    title: "Conversi AI – WhatsApp Agent",
+    description: "A stateful WhatsApp AI companion built with LangGraph that remembers users using Qdrant vector memory and routes messages between text, image, and voice responses using Groq LLMs.",
+    imgUrl: conversi,
+    githubLink: "https://github.com/Hariprasaadh/Whatsapp-Agent",
+    demoLink: "",
+    tags: ["LangGraph", "FastAPI", "Qdrant", "Groq", "LLMs", "WhatsApp API"]
   },
   {
     title: "Glucozap",
@@ -57,11 +58,11 @@ export const Projects = memo(() => {
                 <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
                   <h2>Projects</h2>
                   <p>
-                    With expertise in AI/ML, and computer vision, I have worked on a diverse 
-                    range of projects, demonstrating my ability to solve real-world problems 
+                    With expertise in AI/ML, and computer vision, I have worked on a diverse
+                    range of projects, demonstrating my ability to solve real-world problems
                     through innovative and effective solutions.
                   </p>
-                  
+
                   <Row className="g-4">
                     {PROJECTS_DATA.map((project, index) => (
                       <Col key={project.title} xs={12} md={6}>
@@ -79,10 +80,10 @@ export const Projects = memo(() => {
           </Col>
         </Row>
       </Container>
-      <img 
-        className="background-image-right" 
-        src={colorSharp2} 
-        alt="" 
+      <img
+        className="background-image-right"
+        src={colorSharp2}
+        alt=""
         aria-hidden="true"
         loading="lazy"
       />
