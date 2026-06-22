@@ -85,12 +85,7 @@ export const Banner = memo(() => {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
-                I am a highly motivated and adaptable individual with a deep passion
-                for AI, machine learning, and computer vision. Always eager to learn,
-                innovate, and solve complex problems, I thrive in challenging
-                environments that push me to grow. With a strong analytical mindset
-                and a commitment to excellence, I continuously seek opportunities to
-                make a meaningful impact through technology and innovation.
+                Software Developer with expertise in Machine Learning, Generative AI, and Agentic AI systems. Skilled in designing scalable software architectures, high-performance backend systems, and cloud-native applications. Experienced in building end-to-end AI solutions, deploying machine learning models at scale, and delivering production-ready products through sound system design and engineering best practices.
               </motion.p>
               <motion.button 
                 onClick={handleResumeClick} 
