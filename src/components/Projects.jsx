@@ -6,6 +6,7 @@ import cropcore from "../assets/img/Banner.jpg";
 import deepretrieve from "../assets/img/deepretrieve.jpg";
 import glucozap from "../assets/img/glucozap.png";
 import conversi from "../assets/img/conversi.png";
+import gorouteride from "../assets/img/gorouteride.jpg";
 import career from "../assets/img/careertrack.png";
 import colorSharp2 from "../assets/img/color-sharp2.png";
 import 'animate.css';
@@ -15,11 +16,19 @@ import TrackVisibility from 'react-on-screen';
 const PROJECTS_DATA = [
   {
     title: "DeepRetrieve",
-    description: "Agentic multimodal RAG with CLIP embeddings, MCP orchestration, and intelligent web fallback.",
+    description: "A multimodal agentic RAG platform that enables intelligent querying of complex PDF documents using OCR, image captioning, hybrid retrieval, and MCP-powered tool orchestration, while reducing vector storage requirements by 60% through binary-quantized embeddings.",
     imgUrl: deepretrieve,
     githubLink: "https://github.com/Hariprasaadh/DeepRetrieve",
     demoLink: "https://deep-retrieve.vercel.app/",
-    tags: ["Agentic RAG", "Multimodal AI", "CLIP", "MCP", "Qdrant"]
+    tags: ["Agentic RAG", "Multimodal AI", "MCP", "Qdrant"]
+  },
+  {
+    title: "GoRouteRide",
+    description: "A distributed ride-sharing application built using Go microservices, implementing event-driven architecture with RabbitMQ, gRPC service communication, real-time location tracking via WebSockets, and scalable trip orchestration.",
+    imgUrl: gorouteride,
+    githubLink: "https://github.com/Hariprasaadh/GoRouteRide",
+    demoLink: "",
+    tags: ["Go", "gRPC", "RabbitMQ", "React", "Microservices"]
   },
   {
     title: "Conversi AI – WhatsApp Agent",
@@ -28,14 +37,6 @@ const PROJECTS_DATA = [
     githubLink: "https://github.com/Hariprasaadh/Whatsapp-Agent",
     demoLink: "",
     tags: ["LangGraph", "FastAPI", "Qdrant", "Groq", "LLMs", "WhatsApp API"]
-  },
-  {
-    title: "Glucozap",
-    description: "An AI-powered health platform using computer vision, machine learning, and LLM for comprehensive health assessments.",
-    imgUrl: glucozap,
-    githubLink: "https://github.com/Hariprasaadh/GlucoZap",
-    demoLink: "https://glucozap.vercel.app/",
-    tags: ["Next.js", "Supabase", "Yolo", "TypeScript", "Langchain"]
   },
   {
     title: "Crop Core Tech",
