@@ -1,0 +1,104 @@
+/************ Performance & Smooth Animation Utilities ************/
+
+/* GPU acceleration for animated elements */
+.skill-card-v2,
+.project-card,
+.experience-card,
+.education-card,
+.contact-item,
+.timeline-marker {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Smooth transitions for interactive elements */
+.skill-card-v2,
+.project-card,
+.experience-card,
+.education-card,
+.contact-item,
+.modern-input,
+.modern-submit-btn,
+.vvd,
+.social-icon a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .banner img,
+  .banner .banner-img {
+    animation: none;
+  }
+  
+  .marker-pulse {
+    animation: none;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .skill-card-v2:hover .skill-card-inner,
+  .project-card:hover,
+  .experience-card:hover,
+  .education-card:hover {
+    transform: none;
+  }
+  
+  .skill-card-v2:active .skill-card-inner,
+  .project-card:active,
+  .experience-card:active,
+  .education-card:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+  .banner {
+    padding-left: max(15px, env(safe-area-inset-left));
+    padding-right: max(15px, env(safe-area-inset-right));
+  }
+  
+  nav.navbar.modern-navbar .container {
+    padding-left: max(15px, env(safe-area-inset-left));
+    padding-right: max(15px, env(safe-area-inset-right));
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .skill-card-inner,
+  .project-card,
+  .experience-card,
+  .education-card,
+  .contact-wrapper {
+    border-width: 2px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .snow-container,
+  nav.navbar,
+  .social-icon,
+  .vvd {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

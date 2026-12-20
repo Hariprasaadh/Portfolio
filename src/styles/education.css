@@ -1,0 +1,133 @@
+/************ Education Css ************/
+.education {
+  padding: 80px 0;
+  position: relative;
+  background-color: var(--bg-color);
+}
+
+.education h2 {
+  font-size: 45px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.education p {
+  color: #B8B8B8;
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  line-height: 1.5em;
+  margin: 14px auto 30px auto;
+  text-align: center;
+  width: 56%;
+}
+
+.education-bx {
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 10px;
+  }
+  
+  .modern-skill-container {
+    padding: 40px 20px;
+    margin-top: -40px;
+  }
+  
+  .modern-skill-container h2 {
+    font-size: 36px;
+  }
+  
+  .skill-card {
+    padding: 25px 15px;
+  }
+  
+  .contact-info-section,
+  .contact-form-container {
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: 40px;
+  }
+  
+  .contact-wrapper {
+    padding: 40px 20px;
+  }
+  
+  .modern-contact-form {
+    padding: 30px 20px;
+  }
+  
+  .contact-info h2 {
+    font-size: 36px;
+  }
+  
+  .contact-item {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modern-skill-container h2 {
+    font-size: 28px;
+  }
+  
+  .contact-info h2 {
+    font-size: 28px;
+  }
+  
+  .skills-grid {
+    padding: 0 5px;
+  }
+  
+  .skill-card {
+    padding: 20px 10px;
+  }
+}
+
+/* Enhanced scroll animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Improved focus styles for accessibility */
+.modern-input:focus,
+.modern-submit-btn:focus {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 2px;
+}
+
+/* Enhanced hover states */
+.skill-card,
+.contact-item,
+.modern-submit-btn {
+  transition: var(--transition-smooth);
+}
+
+.skill-card:hover,
+.contact-item:hover {
+  transform: translateY(-5px);
+}
+
+/* Loading states */
+.loading-skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

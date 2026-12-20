@@ -1,28 +1,39 @@
-import './App.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { NavBar } from "./components/NavBar";
-import { Banner } from "./components/Banner";
-import { Skills } from "./components/Skills";
-import { Projects } from "./components/Projects";
-import { Contact } from "./components/Contact";
-import Loader from "./components/Loader";
+import "./styles/index.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { NavBar } from "./components/layout/NavBar";
+import { Loader } from "./components/layout/Loader";
+import { ErrorBoundary } from "./components/layout/ErrorBoundary";
+import { Banner } from "./components/sections/Banner";
 
-import Skillss from './components/Skillss';
-import Experience from './components/Experience';
-import Education from './components/Education';
-import StarMovingEffect from './components/StarMovingEffect';
+// Shortest time the loader stays up so its animation doesn't flash.
+const LOADER_MIN_MS = 1600;
+
+// Below-the-fold sections and the three.js background are split out of the entry bundle.
+const importers = {
+  StarBackground: () => import("./components/layout/StarBackground"),
+  Skills: () => import("./components/sections/Skills"),
+  TechStack: () => import("./components/sections/TechStack"),
+  Experience: () => import("./components/sections/Experience"),
+  Projects: () => import("./components/sections/Projects"),
+  Education: () => import("./components/sections/Education"),
+  Contact: () => import("./components/sections/Contact"),
+};
+
+// Every module exports its component by name.
+const lazyNamed = (name) => lazy(() => importers[name]().then((m) => ({ default: m[name] })));
+const { StarBackground, Skills, TechStack, Experience, Projects, Education, Contact } =
+  Object.fromEntries(Object.keys(importers).map((name) => [name, lazyNamed(name)]));
 
 function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 3000); // Show loader for 3 seconds
-
-    return () => clearTimeout(timer);
+    // Fetch the chunks while the loader plays so the reveal doesn't wait on the network.
+    const minDelay = new Promise((resolve) => setTimeout(resolve, LOADER_MIN_MS));
+    const chunks = Object.values(importers).map((load) => load().catch(() => {}));
+    Promise.all([minDelay, ...chunks]).then(() => setLoading(false));
   }, []);
 
   return (
@@ -33,7 +44,7 @@ function App() {
             key="loader"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            style={{ position: 'fixed', zIndex: 9999, width: '100%', height: '100%' }}
+            style={{ position: "fixed", zIndex: 9999, width: "100%", height: "100%" }}
           >
             <Loader />
           </motion.div>
@@ -46,15 +57,23 @@ function App() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <StarMovingEffect />
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <StarBackground />
+            </Suspense>
+          </ErrorBoundary>
           <NavBar />
           <Banner />
-          <Skills />
-          <Skillss />
-          <Experience />
-          <Projects />
-          <Education />
-          <Contact />
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <Skills />
+              <TechStack />
+              <Experience />
+              <Projects />
+              <Education />
+              <Contact />
+            </Suspense>
+          </ErrorBoundary>
         </motion.div>
       )}
     </div>
