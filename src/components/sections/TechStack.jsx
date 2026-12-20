@@ -36,10 +36,11 @@ const SkillsContainer = styled.div`
 const Skill = styled.div`
   width: 100%;
   max-width: 500px;
-  background-color: rgba(17, 25, 40, 0.83);
-  border: 1px solid rgba(255, 255, 255, 0.125);
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  border-radius: 20px;
+  &:hover { border-color: rgba(129, 140, 248, 0.45); }
   padding: 18px 36px;
 
   @media (max-width: 768px) {
@@ -54,24 +55,27 @@ const Skill = styled.div`
 `;
 
 const SkillTitle = styled.div`
-  font-size: 28px;
+  font-size: 18px;
   font-weight: 600;
-  margin-bottom: 20px;
-  text-align: center;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  text-align: left;
 `;
 
 const SkillList = styled.div`
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 20px;
 `;
 const SkillItem = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  border-radius: 12px;
-  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -88,8 +92,9 @@ const SkillItem = styled.div`
 `;
 
 const SkillImage = styled.img`
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 `;
 
 export const TechStack = () => {

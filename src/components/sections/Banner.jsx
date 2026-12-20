@@ -65,7 +65,7 @@ export const Banner = memo(() => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                Welcome to my Portfolio
+                AI Intern @ UBS
               </motion.span>
               <motion.h1
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -105,6 +105,9 @@ export const Banner = memo(() => {
               >
                 Check my Resume <ArrowRightCircle />
               </motion.button>
+              <a href="#projects" className="ghost-cta">
+                View projects
+              </a>
             </motion.div>
           </Col>
           <Col xs={12} md={6} xl={5}>
@@ -121,6 +124,14 @@ export const Banner = memo(() => {
                 loading="eager"
                 decoding="async"
               />
+              <div className="agent-card" aria-hidden="true">
+                <span className="agent-dot" /> agent.run()
+                <code>
+                  <b>agents</b> → reasoning · retrieval · tools
+                  <br />
+                  every step <b>traced</b> &amp; observable
+                </code>
+              </div>
             </motion.div>
           </Col>
         </Row>

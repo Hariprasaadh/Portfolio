@@ -76,7 +76,7 @@ export const NavBar = memo(() => {
     <>
       <Navbar
         variant="dark"
-        expand="md"
+        expand="lg"
         className={`modern-navbar ${scrolled ? "scrolled" : ""}`}
         expanded={expanded}
         fixed="top"

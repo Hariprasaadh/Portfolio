@@ -103,7 +103,15 @@ const ExperienceCard = memo(({ experience }) => (
 
         {experience.desc && (
           <div className="experience-description">
-            <p>{experience.desc}</p>
+            {Array.isArray(experience.desc) ? (
+              <ul>
+                {experience.desc.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>{experience.desc}</p>
+            )}
           </div>
         )}
 

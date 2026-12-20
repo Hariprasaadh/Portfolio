@@ -7,6 +7,10 @@ export const techStack = [
         image: "https://icon.icepanel.io/Technology/svg/Python.svg",
       },
       {
+        name: "Rust",
+        image: "https://cdn.simpleicons.org/rust/ffffff",
+      },
+      {
         name: "C",
         image: "https://icon.icepanel.io/Technology/svg/C.svg",
       },
@@ -55,6 +59,10 @@ export const techStack = [
       {
         name: "OpenCV",
         image: "https://icon.icepanel.io/Technology/svg/OpenCV.svg",
+      },
+      {
+        name: "MLflow",
+        image: "https://cdn.simpleicons.org/mlflow/0194E2",
       },
     ],
   },

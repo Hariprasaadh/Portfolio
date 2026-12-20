@@ -24,7 +24,7 @@ export const Projects = memo(() => {
 
                   <Row className="g-4">
                     {projects.map((project, index) => (
-                      <Col key={project.title} xs={12} md={6}>
+                      <Col key={project.title} xs={12} lg={6}>
                         <ProjectCard {...project} index={index} isVisible={isVisible} />
                       </Col>
                     ))}

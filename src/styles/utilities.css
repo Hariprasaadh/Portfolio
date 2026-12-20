@@ -102,3 +102,39 @@
     color: black !important;
   }
 }
+
+/************ AI theme ************/
+.neural-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .85; }
+.App > div > section, .App > div > footer { position: relative; z-index: 1; }
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10000;
+  background: linear-gradient(90deg, #00E5FF, #7000FF, #FF007F);
+  box-shadow: 0 0 12px #00E5FF; transform: scaleX(0); transform-origin: left;
+}
+/* faint circuit grid over everything */
+.App::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+.banner .tagline, .title-accent { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+.banner .tagline { border-color: rgba(0,229,255,.5); color: #00E5FF; text-shadow: 0 0 10px rgba(0,229,255,.6); }
+.banner .tagline::before { content: "> "; opacity: .7; }
+.banner-img { box-shadow: 0 0 0 3px rgba(0,229,255,.5), 0 0 60px rgba(112,0,255,.55), 0 0 120px rgba(0,229,255,.25) !important; }
+.title-accent {
+  background: linear-gradient(90deg, #00E5FF, #7000FF, #FF007F);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.experience-card, .skill-card-v2 { position: relative; overflow: hidden; }
+.experience-card::after, .skill-card-v2::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0,229,255,.16), transparent 70%);
+}
+.experience-card:hover::after, .skill-card-v2:hover::after { opacity: 1; }
+.timeline-line { box-shadow: 0 0 14px rgba(0,229,255,.6); }
+.skill-tag { font-family: ui-monospace, Consolas, monospace; border-color: rgba(0,229,255,.35) !important; }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { transform: scaleX(1); } }
+.experience-description ul { margin: 0; padding-left: 1.1rem; color: inherit; }
+.experience-description li { margin-bottom: 6px; line-height: 1.6; }

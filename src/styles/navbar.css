@@ -211,7 +211,7 @@ nav.navbar.modern-navbar .navbar-nav .nav-link.modern-nav-link.active::after {
 }
 
 /* Mobile Menu */
-@media (max-width: 768px) {
+@media (max-width: 991px) {
   nav.navbar.modern-navbar .navbar-collapse {
     background: rgba(15, 15, 22, 0.95);
     backdrop-filter: blur(20px);

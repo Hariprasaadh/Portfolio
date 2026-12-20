@@ -1,5 +1,17 @@
 export const experiences = [
   {
+    id: 2,
+    img: "ubs.png",
+    role: "AI Intern",
+    company: "UBS",
+    date: "Aug 2026 - Present",
+    desc: [
+      "Engineered behavioral features and developed machine learning models for the UBS Neo platform to predict user churn and detect declining engagement signals early, enabling proactive user retention.",
+      "Orchestrating a multi-agent Wealth Management assistant with dedicated sub-agents for client advisory and data retrieval, incorporating MLflow for comprehensive tracing and observability.",
+    ],
+    skills: ["Python", "MLflow", "Machine Learning", "Multi-Agent Systems"],
+  },
+  {
     id: 0,
     img: "samsung.jpeg",
     role: "PRISM Intern",

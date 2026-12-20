@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { NavBar } from "./components/layout/NavBar";
 import { Loader } from "./components/layout/Loader";
 import { ErrorBoundary } from "./components/layout/ErrorBoundary";
+import { useGsapEffects } from "./hooks/useGsapEffects";
 import { Banner } from "./components/sections/Banner";
 
 // Shortest time the loader stays up so its animation doesn't flash.
@@ -12,7 +13,7 @@ const LOADER_MIN_MS = 1600;
 
 // Below-the-fold sections and the three.js background are split out of the entry bundle.
 const importers = {
-  StarBackground: () => import("./components/layout/StarBackground"),
+  NeuralBackground: () => import("./components/layout/NeuralBackground"),
   Skills: () => import("./components/sections/Skills"),
   TechStack: () => import("./components/sections/TechStack"),
   Experience: () => import("./components/sections/Experience"),
@@ -23,7 +24,7 @@ const importers = {
 
 // Every module exports its component by name.
 const lazyNamed = (name) => lazy(() => importers[name]().then((m) => ({ default: m[name] })));
-const { StarBackground, Skills, TechStack, Experience, Projects, Education, Contact } =
+const { NeuralBackground, Skills, TechStack, Experience, Projects, Education, Contact } =
   Object.fromEntries(Object.keys(importers).map((name) => [name, lazyNamed(name)]));
 
 function App() {
@@ -35,6 +36,8 @@ function App() {
     const chunks = Object.values(importers).map((load) => load().catch(() => {}));
     Promise.all([minDelay, ...chunks]).then(() => setLoading(false));
   }, []);
+
+  useGsapEffects(!loading);
 
   return (
     <div className="App">
@@ -57,9 +60,10 @@ function App() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
+          <div className="scroll-progress" aria-hidden="true" />
           <ErrorBoundary>
             <Suspense fallback={null}>
-              <StarBackground />
+              <NeuralBackground />
             </Suspense>
           </ErrorBoundary>
           <NavBar />
