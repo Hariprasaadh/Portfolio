@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +29,13 @@ const scramble = (el) => {
 export const useGsapEffects = (ready) => {
   useEffect(() => {
     if (!ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Inertial smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync.
+    const lenis = new Lenis({ anchors: { offset: -75 } });
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
       // Scroll progress bar
@@ -92,6 +100,8 @@ export const useGsapEffects = (ready) => {
     const t = setTimeout(() => ScrollTrigger.refresh(), 600);
     return () => {
       clearTimeout(t);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
       ctx.revert();
     };
   }, [ready]);

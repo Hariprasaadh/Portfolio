@@ -40,11 +40,7 @@
 }
 
 /* Smooth scroll behavior with reduced motion support */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-  
+@media (prefers-reduced-motion: no-preference) {  
   .animate-on-scroll {
     animation: fadeInUp 0.6s ease-out;
   }
@@ -239,7 +235,6 @@ button:hover::before, .btn:hover::before {
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 75px;
   /* Prevent horizontal overflow on mobile */
   overflow-x: hidden;
@@ -312,3 +307,7 @@ p.success {
 p.danger {
 	color: red;
 }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
